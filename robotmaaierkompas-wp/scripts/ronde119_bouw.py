@@ -2,6 +2,7 @@
 """Ronde 119: conceptpagina robotmaaier-in-de-regen uit pagina-robotmaaier-regen.md bouwen (afgeleid van ronde115_bouw.py).
 
 Gebruik:  python3 scripts/ronde119_bouw.py pagina-robotmaaier-regen.md robotmaaierkompas_modeldata_v2.xlsx modellen.json
+Tweede bouw (1 december, md versie 2 pagina-robotmaaier-regen_1.md, zelfde Excel-bestand).
 Schrijft scripts/ronde119/regen.json (titel, slug, inhoud, meta, kaarten). Schrijft niets naar de site.
 modellen.json: de live modelgegevens (rmk/v1/modellen), voor slug en scores van de kaarten.
 
@@ -32,9 +33,9 @@ MAANDEN = 'januari februari maart april mei juni juli augustus september oktober
 KRUIMEL = 'Robotmaaier in de regen'
 KAARTEN = ['M059', 'M057', 'M058', 'M018', 'M069', 'M026']
 EERSTE_RIJ = 1269  # blad Bronnen: regenronde
-# Verder in de tabellen bij typenaam genoemd (bronnen, geen kaart). Niet op de pagina: Navimow i105E (M001).
+# Verder in de tabellen bij typenaam genoemd (bronnen, geen kaart). Md versie 2: ook Navimow i105E (M001).
 # Cramer (M036-M045) en Zoef Teun (M013) staan in de tabellen als "niet gevonden": geen bruikbare bron, geen bronnenlijst.
-TABEL_MODELLEN = ['M004', 'M060', 'M005', 'M061', 'M062', 'M064', 'M063', 'M065', 'M008', 'M056', 'M046', 'M050',
+TABEL_MODELLEN = ['M001', 'M004', 'M060', 'M005', 'M061', 'M062', 'M064', 'M063', 'M065', 'M008', 'M056', 'M046', 'M050',
                   'M051', 'M047', 'M048', 'M049', 'M009', 'M006', 'M007', 'M052', 'M053', 'M012', 'M016', 'M002',
                   'M003', 'M015', 'M017', 'M027', 'M028', 'M029', 'M030', 'M031', 'M032', 'M033', 'M034', 'M010',
                   'M070', 'M019', 'M021', 'M020', 'M022', 'M066', 'M067', 'M068', 'M011', 'M023', 'M024', 'M025',
