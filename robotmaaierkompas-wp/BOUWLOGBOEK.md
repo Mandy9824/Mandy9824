@@ -4861,7 +4861,7 @@ Uitgevoerd met `scripts/ronde116.py` (via `scripts/ronde88_lib.py`): proefdraai 
 
 ## Ronde 119 (1 december 2026): conceptpagina robotmaaier-in-de-regen, linkscript klaargezet (zonder thema-zip)
 
-Aangeleverd: `pagina-robotmaaier-regen.md` en `robotmaaierkompas_modeldata_v2.xlsx` (SHA-256 `9b7b940b…f87a5`, alleen gelezen, **niet in de repository**). **Niets gepubliceerd.** (Rondes 117 en 118 staan niet in dit logboek; het nummer 119 komt uit de opdracht.)
+Aangeleverd: `pagina-robotmaaier-regen.md` en `robotmaaierkompas_modeldata_v2.xlsx` (SHA-256 `9b7b940b…f87a5`, alleen gelezen, **niet in de repository**). **Niets gepubliceerd.** (Het nummer 119 komt uit de opdracht; de nummers 117 en 118 zijn niet gebruikt, zie "Ronde 119 vervolg".)
 
 ### 1. Conceptpagina robotmaaier-in-de-regen (#590, concept)
 - Nieuw concept, geen bovenliggende pagina (slug niet in gebruik, ook niet in de prullenbak). Gebouwd met `scripts/ronde119_bouw.py` (van `ronde115_bouw.py`), gezet met `scripts/ronde119_pagina.py --schrijf`. **Kopie van de md:** `scripts/ronde119/pagina-robotmaaier-regen.md` (SHA-256 `7cedcfe4…f5a0`); **bouw:** `scripts/ronde119/regen.json`.
@@ -4890,3 +4890,10 @@ Aangeleverd: `pagina-robotmaaier-regen.md` en `robotmaaierkompas_modeldata_v2.xl
 
 ### Nog te doen
 - [ ] Mandy: beslissen over de meldingen bij 2 (vooral 1, 2 en 3); de pagina nalezen en publiceren; daarna Claude: `scripts/ronde119_links.py` (proef), `--schrijf`, controleren, cache legen.
+
+## Ronde 119 vervolg (1 december 2026): herbouw niet uitgevoerd, logboek nagekeken
+
+**Niets gewijzigd op de site; niets gepubliceerd.**
+- **Herbouw #590 niet uitgevoerd:** de als "bijgewerkt" aangeleverde `pagina-robotmaaier-regen.md` is byte voor byte gelijk aan de md van de eerste bouw (SHA-256 `7cedcfe4…f5a0`, gelijk aan `scripts/ronde119/pagina-robotmaaier-regen.md`); het Excel-bestand is ook ongewijzigd (`9b7b940b…f87a5`). Een herbouw zou dezelfde pagina geven, dus de controle en de meldingen van ronde 119 gelden onveranderd. #590 is nog concept en precies gelijk aan `scripts/ronde119/regen.json` (inhoud en meta). Wacht op de echte bijgewerkte md.
+- **"Ronde 117" (vier zinnen op /stilste-robotmaaier/) en "ronde 118" (links uit `ronde115_links.py`) staan al in dit logboek**, onder andere nummers: als "Ronde 116" (25 november, `scripts/ronde116.py`, commit 9b13d0b) en "Ronde 116 vervolg" (25 november, commit 7201538). De nummers 117 en 118 zijn nooit gebruikt; er is niets toegevoegd. De opmerking in ronde 119 ("Rondes 117 en 118 staan niet in dit logboek") is vervangen door een verwijzing hierheen.
+- Nagekeken op de site (alleen lezen): #574 bevat de nieuwe zinnen uit ronde 116 ("Cramer RM-modellen" 0×); de link naar /stilste-robotmaaier/ staat precies 1× op #16, #15, #531, #559, #20, #21, #264, #24, #351, #366 en #11. De kopieën in `backups/` (`ronde88-r116-pagina574-voor-20261125-170101.json`, `ronde115-links-voor-20261125-171327.json`) staan niet in git en niet in deze cloudomgeving; niet geopend.
