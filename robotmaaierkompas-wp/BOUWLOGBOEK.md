@@ -5050,3 +5050,23 @@ Opdracht Mandy. `scripts/ronde126.py` via `ronde88_lib.pas_toe`; kopie vooraf (n
 - Controle: opgeslagen inhoud nieuwe zin 1×, oude 0×, nog in de vette alinea; verder gelijk aan de kopie; titel en meta gelijk. Live (cache omzeild): nieuwe zin 1×, oude 0×. LiteSpeed geleegd (71 modellen, ongewijzigd).
 - Ter info (niet aangepast): eerlijkheidsblok en tabel noemen nog de controle van 5 oktober 2026 ("zagen we op hun website alleen tests van gewone grasmaaiers").
 - [ ] Mandy: CDN legen.
+
+## Ronde 127 (2 december 2026): winkelgegevens M067/M068 (Excel v3); consumentenbond-pagina; snelkeuze op Stihl en Husqvarna
+
+Aangeleverd: `robotmaaierkompas_modeldata_v3.xlsx` (SHA-256 `f63fdf38…8c38`, niet in de repository). Niets geklikt (klikmeting nog op 1).
+
+### 1. Winkelgegevens M067 en M068 (live modelgegevens)
+- `scripts/ronde127_winkels.py` (zelfde omzetting als `excel_naar_json.py`: `bol_velden`, `amazon_velden`). **Bol-titels bevatten het modelnummer:** M067 "Husqvarna Automower® 312V" (312V), M068 "HUSQVARNA Automower® Aspire R6V – …" (Aspire R6V).
+- M067: `ean` 7333377776029, `bol` {product_url …/husqvarna-automower-312v/9300000331636553/, afbeelding 550x506}. Geen Amazon (blad: niet op Amazon.nl), geen Coolblue.
+- M068: `ean` 7333377783669, `bol` {product_url …/9300000265648048/, afbeelding 550x552}, `amazon` {asin B0GMGZT5Q4, **knop true**}. Het blad Amazon zegt "Knop: nog niet beslist (Mandy kiest)"; Mandy koos in de opdracht "Bol en Amazon". Let op: de standaardaanbieding op Amazon is van een partner (avantrado.shop), niet van Amazon zelf (bij M050 was dat de reden voor géén knop, `AMAZON_UITGESLOTEN`).
+- Alleen ean/bol/amazon van M067 en M068 veranderd (gecontroleerd), kopie vooraf `backups/modellen-voor-ronde127-20261202-182217.json` (niet in git); live na opslaan gelijk aan bedoeld (71 modellen). Bol-ronde direct gestart: M067 ok (1.350 euro, partner Mestenmaker), M068 ok (1.099 euro, partner avantrado.shop). Live op /husqvarna-robotmaaier/: 312V Bol-knop; Aspire R6V Bol- en Amazon-knop; rel="sponsored nofollow"; advertentieregel 1×.
+
+### 2. /robotmaaier-test-consumentenbond/ (#13): `scripts/ronde127_cb.py`, kopie `backups/ronde88-r127-pagina13-voor-20261202-182248.json`
+- Vette alinea, eerste zin → "Kort: op de Consumentenbond-pagina over robotgrasmaaiers stonden bij onze controle op 2 december 2026 alleen gewone grasmaaiers, geen robotmaaiers." (rest gelijk). Tabelrij Consumentenbond → "Bij onze controle op 5 oktober en 2 december 2026 zagen we op hun website alleen tests van gewone grasmaaiers". Beide: nieuw 1×, oud 0×.
+- **Niet gedaan (voorgelegd):** een kopje "Wat vonden we bij de Consumentenbond?" bestaat niet op de pagina. "5 oktober 2026" bij de Consumentenbond staat in: kopje "Wat is de beste robotmaaier volgens de Consumentenbond?" ("Op 5 oktober 2026 konden we op consumentenbond.nl geen robotmaaiertest vinden, …"), FAQ "Heeft de Consumentenbond een robotmaaier test?" ("Wij konden bij onze controle op 5 oktober 2026 …") en de bronnenlijst (Consumentenbond: grasmaaiers, "bekeken op 5 oktober 2026"). Het eerlijkheidsblok zegt "Gebaseerd op openbare pagina's van de genoemde organisaties, bekeken op 5 oktober 2026." (alle drie organisaties, niet alleen de Consumentenbond). Ook de auteursregel heeft "bijgewerkt op 5 oktober 2026" in de inhoud (het thema toont de wijzigingsdatum).
+
+### 3. Snelkeuze op /stihl-robotmaaier/ (#22) en /husqvarna-robotmaaier/ (#20): `scripts/ronde127_merk.py`
+- Direct onder de eerste alinea ("Het korte antwoord"): "Een alternatief dat je direct kunt bestellen:" en `[rmk_snelkeuze model="M015,M002"]`. Proef in tijdelijke concepten #618 en #619 (daarna definitief verwijderd). Kopieën: `backups/ronde88-r127-stihl-robotmaaier-pagina22-voor-20261202-182331.json`, `backups/ronde88-r127-husqvarna-robotmaaier-pagina20-voor-20261202-182337.json`. Zonder de regel gelijk aan de kopie; titel en meta gelijk; status publish.
+- **Live gemeten** (iPhone 13, 664 px per scherm, vanaf de bovenkant; deze twee pagina's hebben geen kopafbeelding; niets geklikt): **Stihl: eerste winkelknop (Bol, M015) begint op 1,73, helemaal in beeld op 1,80 schermen. Husqvarna: 2,10 / 2,17.** 1440 px: Stihl 0,96, Husqvarna 1,05. Advertentieregel 1× per pagina, boven de snelkeuze. Consumentenbond na de wijziging van vandaag: 1,75 / 1,82. Geen horizontale scroll, 0 JavaScript-fouten.
+- LiteSpeed geleegd via de dataroute (71 modellen).
+- [ ] Mandy: beslissen over punt 2 (welke plekken "en opnieuw op 2 december 2026" krijgen); CDN legen.
