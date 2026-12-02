@@ -5099,3 +5099,12 @@ Opdracht Mandy. Aangeleverd: `mesjes-koopblok.md` (kopie `scripts/ronde129/mesje
 - **Zip:** `robotmaaierkompas-child.zip` (niet in git), 121 items, SHA-256 `ff83fb4637eecb6424027d10de17160fae452a3ad30df911e8032e84576e87f8`.
 - **Klaargezet:** `scripts/ronde129_mesjes.py` (md → HTML, blok onder "Het korte antwoord" op #236; weigert zolang het thema ouder is dan 1.3.20; getest).
 - [ ] Mandy: 1.3.20 uploaden, caches legen, seintje. Beslissen over de tabel op telefoons (knoppen buiten beeld).
+
+## Ronde 129 vervolg (2 december 2026): 1.3.20 live; blok "Originele mesjes kopen" op /robotmaaier-mesjes/ (#236)
+
+Mandy: 1.3.20 geüpload. Actief thema **1.3.20**, `klik.js?ver=1.3.20`. Niets geklikt (klikmeting nog op 1).
+- Proef in tijdelijk concept #624 (9 knoppen, advertentieregel 1×; daarna definitief verwijderd; in het concept was de Bol-subid "onbekend" omdat een tijdelijk concept geen paginanaam heeft, live wel goed).
+- **Geplaatst** met `scripts/ronde129_mesjes.py --schrijf` (`ronde88_lib.pas_toe`), direct onder "Het korte antwoord". Kopie vooraf (niet in git): `backups/ronde88-r129-pagina236-voor-20261202-185410.json`. Zonder het blok gelijk aan de kopie; titel en meta gelijk; status publish. Tekst van het blok letterlijk uit de md.
+- **Live** (cache omzeild): 9 knoppen in de volgorde van de md, alle `rel="sponsored nofollow"`; Bol (3×) partnerlink s=1549381, f=api, **subid=robotmaaier-mesjes**; Amazon (6×) `amazon.nl/dp/<ASIN>?tag=robotmaaier-21`; advertentieregel 1×, boven de tabel; geen shortcode zichtbaar.
+- **Live gemeten** (iPhone 13, 390×664, vanaf de bovenkant; deze pagina heeft geen kopafbeelding): eerste knop "Bekijk bij bol.com" verticaal op **2,38 schermen (helemaal 2,45)**, maar **horizontaal buiten beeld** (x 728–894 in een tabel van 894 px in een vak van 349 px; pas zichtbaar na opzij schuiven van de tabel). 1440 px: 1,17 schermen, in beeld. Geen horizontale scroll van de pagina, 0 JavaScript-fouten. LiteSpeed geleegd (71 modellen, ongewijzigd).
+- [ ] Mandy: beslissen over de tabel op telefoons (kaartweergave of kolom "Kopen" naar voren); CDN legen.
