@@ -32,6 +32,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_style( 'rmk', RMK_URL . '/rmk.css', array( 'rmk-tokens' ), RMK_VER );
 		wp_enqueue_style( 'rmk-afwerking', RMK_URL . '/css/rmk-afwerking.css', array( 'rmk' ), RMK_VER );
 		wp_enqueue_style( 'rmk-specificatiekaart', RMK_URL . '/css/rmk-specificatiekaart.css', array( 'rmk-afwerking' ), RMK_VER );
+		wp_enqueue_style( 'rmk-snelkeuze', RMK_URL . '/css/rmk-snelkeuze.css', array( 'rmk-specificatiekaart' ), RMK_VER );
 	}
 	wp_enqueue_script( 'rmk', RMK_URL . '/rmk.js', array(), RMK_VER, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	$config = apply_filters( 'rmk_config', array(
@@ -45,7 +46,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 /** Verkleinde inhoud van tokens.css + rmk.css + css/rmk-afwerking.css (afwerkpakket v1.2), gecachet per themaversie en bestandsdatum. */
 function rmk_inline_css_files() {
-	return array( 'tokens.css', 'rmk.css', 'css/rmk-afwerking.css', 'css/rmk-specificatiekaart.css' );
+	return array( 'tokens.css', 'rmk.css', 'css/rmk-afwerking.css', 'css/rmk-specificatiekaart.css', 'css/rmk-snelkeuze.css' ); // 1.3.19: snelkeuze
 }
 function rmk_inline_css() {
 	$files = rmk_inline_css_files();

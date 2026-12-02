@@ -499,6 +499,11 @@ add_filter( 'the_content', function ( $html ) {
 		return $html;
 	}
 	$art = strrpos( substr( $html, 0, $pos ), '<article' );
+	// 1.3.19: staat de eerste knop in een snelkeuze (inc/snelkeuze.php), dan één regel boven het hele blok.
+	$snel = strrpos( substr( $html, 0, $pos ), '<div class="rmk-snelkeuze"' );
+	if ( false !== $snel && ( false === $art || $snel > $art ) ) {
+		$art = $snel;
+	}
 	if ( false === $art ) {
 		return $html;
 	}
