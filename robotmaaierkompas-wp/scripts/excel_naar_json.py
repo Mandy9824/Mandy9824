@@ -282,7 +282,8 @@ def coolblue_velden(r, rapport, mid):
 # Modellen zonder Amazon-knop, ook met "Knop: ja" in het blad Amazon (zelfde lijst als rmk_amazon_uitgesloten() in
 # inc/amazon.php). M050 (Worx WR165E): bij de hercontrole van 31-10-2026 verkocht een partner (Nesk®) de
 # standaardaanbieding in plaats van Amazon zelf.
-AMAZON_UITGESLOTEN = {"M050": "standaardaanbieding bij een partner (Nesk®) in plaats van Amazon zelf (hercontrole 31-10-2026)"}
+AMAZON_UITGESLOTEN = {"M050": "standaardaanbieding bij een partner (Nesk®) in plaats van Amazon zelf (hercontrole 31-10-2026)",
+                      "M068": "standaardaanbieding bij een partner (avantrado.shop) in plaats van Amazon zelf (besluit Mandy 2-12-2026)"}
 
 
 def amazon_velden(r, rapport, mid):

@@ -5070,3 +5070,18 @@ Aangeleverd: `robotmaaierkompas_modeldata_v3.xlsx` (SHA-256 `f63fdf38…8c38`, n
 - **Live gemeten** (iPhone 13, 664 px per scherm, vanaf de bovenkant; deze twee pagina's hebben geen kopafbeelding; niets geklikt): **Stihl: eerste winkelknop (Bol, M015) begint op 1,73, helemaal in beeld op 1,80 schermen. Husqvarna: 2,10 / 2,17.** 1440 px: Stihl 0,96, Husqvarna 1,05. Advertentieregel 1× per pagina, boven de snelkeuze. Consumentenbond na de wijziging van vandaag: 1,75 / 1,82. Geen horizontale scroll, 0 JavaScript-fouten.
 - LiteSpeed geleegd via de dataroute (71 modellen).
 - [ ] Mandy: beslissen over punt 2 (welke plekken "en opnieuw op 2 december 2026" krijgen); CDN legen.
+
+## Ronde 128 (2 december 2026): consumentenbond-pagina tweede controle vermeld; Amazon-knop M068 uit
+
+Opdracht Mandy. Niets geklikt (klikmeting nog op 1).
+### 1. /robotmaaier-test-consumentenbond/ (#13): `scripts/ronde128_cb.py`, kopie `backups/ronde88-r128-pagina13-voor-20261202-183319.json`
+- (a) "Wat is de beste robotmaaier volgens de Consumentenbond?": "Op 5 oktober 2026 konden we …" → "Op 5 oktober en opnieuw op 2 december 2026 konden we …".
+- (b) FAQ "Heeft de Consumentenbond een robotmaaier test?": "… op 5 oktober 2026 alleen tests …" → "… op 5 oktober en opnieuw op 2 december 2026 alleen tests …".
+- (c) Bronregel "Consumentenbond: grasmaaiers": "bekeken op 5 oktober 2026" → "bekeken op 5 oktober en 2 december 2026".
+- (d) Eerlijkheidsblok: "bekeken op 5 oktober 2026." → "bekeken op 5 oktober 2026 (de Consumentenbond ook op 2 december 2026)."
+- Opgeslagen en live (cache omzeild): elke nieuwe zin 1×, elke oude 0×; status publish.
+### 2. Amazon-knop M068 (Husqvarna Automower Aspire R6V) uit: `scripts/ronde128_amazon.py`
+- Alleen `amazon.knop` true → false (ASIN B0GMGZT5Q4 blijft, zoals bij M050); Bol-gegevens van M067 en M068 ongewijzigd. Gecontroleerd: enige verschil M068.amazon. Kopie `backups/modellen-voor-ronde128-20261202-183335.json` (niet in git); live gelijk aan bedoeld; LiteSpeed geleegd via de dataroute (71 modellen).
+- Live /husqvarna-robotmaaier/: Aspire R6V en 312V elk alleen de Bol-knop, geen Amazon-link meer op de pagina; advertentieregel 1×.
+- `scripts/excel_naar_json.py`: M068 toegevoegd aan `AMAZON_UITGESLOTEN` (reden: partner avantrado.shop, besluit Mandy 2-12-2026), zodat een volgende import de knop niet terugzet. In het thema (`rmk_amazon_uitgesloten()` in `inc/amazon.php`) staat alleen M050; M068 toevoegen vraagt een nieuwe thema-zip (niet gedaan).
+- [ ] Mandy: CDN legen.
