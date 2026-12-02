@@ -196,6 +196,10 @@ add_filter( 'rest_pre_dispatch', function ( $result, $server, $request ) {
 	if ( '/rmk/v1/bol-prijs' === rtrim( $route, '/' ) && 'GET' === $request->get_method() ) {
 		return $result;
 	}
+	// 1.3.18: de klikmeting (alleen POST, zie inc/klikmeting.php) is de tweede rmk-route zonder inloggen.
+	if ( '/rmk/v1/klik' === rtrim( $route, '/' ) && 'POST' === $request->get_method() ) {
+		return $result;
+	}
 	if ( ( '/rmk/v1' === rtrim( $route, '/' ) || 0 === strpos( $route, '/rmk/' ) ) && ! current_user_can( 'manage_options' ) ) {
 		return new WP_Error( 'rest_forbidden', 'Alleen voor beheerders.', array( 'status' => is_user_logged_in() ? 403 : 401 ) );
 	}

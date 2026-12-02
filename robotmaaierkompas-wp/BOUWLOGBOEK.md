@@ -4963,3 +4963,15 @@ Opdracht Mandy (na de controle van 2 december: de Site Kit-tag GT-T5MMRGD2 laadd
 ### Nog te doen
 - [ ] Mandy: 1.3.17 uploaden (Weergave > Thema's > Nieuw thema > Thema uploaden > "Vervang huidige met geüploade"; wp-config ongewijzigd), daarna LiteSpeed en CDN legen. Daarna Claude: live op /beste-robotmaaier/ een partnerknop klikken en de rij in `rmk_clicks` controleren via `/rmk/v1/klikken` (de testklik daarna vermelden), Extra > Partnerklikken bekijken, 33+ pagina's ongewijzigd.
 - [ ] Mandy: beslissen of GA4 terug moet, gekoppeld aan de banner (`RMK_GA4_ID`).
+
+## Ronde 121 vervolg (2 december 2026): 1.3.17 live, klikmeting geweigerd door de REST-toegangsregel; 1.3.18 (niet geüpload)
+
+Mandy: 1.3.17 geüpload. Gecontroleerd: actief thema **1.3.17**; alle 35 gepubliceerde pagina's HTTP 200, geen PHP-meldingen, geen Google-tag, `klik.js?ver=1.3.17` en `window.rmkKlik` aanwezig. Tabel `rmk_clicks` vooraf leeg (`/rmk/v1/klikken`: 0).
+- **Live test op /beste-robotmaaier/** (Chromium, iPhone 13, "Alles weigeren", navigatie naar partner.bol.com afgevangen zodat er bij Bol geen testklik binnenkomt): klik op "Bekijk bij bol.com" (M002) → beacon `{"w":"bol","m":"M002","p":"/beste-robotmaaier/"}` verstuurd, link en navigatie ongewijzigd, `rel="sponsored nofollow"`, 0 Google-verzoeken, alleen cookie `rmk_consent`. **Maar geen rij in de tabel.**
+- **Oorzaak (fout van ronde 121):** de bestaande toegangsregel in `inc/techniek.php` (`rest_pre_dispatch`, 1.3.6/1.3.7) laat alleen `GET /rmk/v1/bol-prijs` zonder inloggen toe; elke andere rmk-route geeft 401 "Alleen voor beheerders." Rechtstreeks nagebootst (POST, gewone user-agent): 401. De tests van ronde 121 laadden techniek.php niet en zagen dit niet. Gevolg live: geen; links werken, klikken worden alleen niet geteld (er is ook niets opgeslagen).
+- **1.3.18:** in `inc/techniek.php` een tweede uitzondering: **alleen `POST /rmk/v1/klik`**. GET op /klik, en /klikken, /status, /modellen enz. blijven alleen voor beheerders. `style.css` 1.3.18; commentaar in `inc/klikmeting.php`. Verder niets veranderd.
+- **Tests:** nieuw `tests/klik-toegang-test.php` met de echte techniek.php: **9 OK** (bezoeker POST /klik en /klik/ door; bezoeker GET /klik, /klikken GET en POST, /status, POST /modellen geweigerd; /bol-prijs ongewijzigd; beheerder /klikken door). Met de techniek.php van 1.3.17: 2 FOUT (precies de live fout). klikmeting 38, bol, score, amazon, status, bewaking: OK.
+- **Zip:** `robotmaaierkompas-child.zip` (niet in git), 118 items, SHA-256 `6f69647d3853e18f1c984421f304f7624a84d2d1e5cd2f5915379b6f5032cf48`.
+
+### Nog te doen
+- [ ] Mandy: 1.3.18 uploaden (zoals 1.3.17; wp-config ongewijzigd), LiteSpeed en CDN legen. Daarna Claude: dezelfde live klik op /beste-robotmaaier/ en de rij in `rmk_clicks` controleren via `/rmk/v1/klikken`; de testklik hier vermelden.

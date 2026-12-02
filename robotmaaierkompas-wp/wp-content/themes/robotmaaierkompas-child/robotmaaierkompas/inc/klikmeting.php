@@ -10,6 +10,7 @@
  *   wordt alleen gelezen om bots over te slaan en niet bewaard.
  * - Alleen geldige berichten: winkel bol/coolblue/amazon, een bestaand model, een pad van een gepubliceerde pagina.
  *   Maximaal RMK_KLIK_MAX_PER_DAG rijen per dag (bescherming tegen volschrijven van de tabel).
+ * - Toegang: inc/techniek.php laat alleen POST /rmk/v1/klik zonder inloggen door (1.3.18); de rest blijft voor beheerders.
  * - Weergave: Extra > Partnerklikken (klikken per pagina en per winkel, laatste 30 dagen) en de beheerroute
  *   GET /wp-json/rmk/v1/klikken (alleen beheerders).
  */
