@@ -42,14 +42,14 @@ $GLOBALS['nu'] = strtotime( '2026-10-31 15:00:00 Europe/Amsterdam' );
 add_filter( 'rmk_coolblue_nu', function () { return $GLOBALS['nu']; } );
 add_filter( 'rmk_bol_nu', function () { return $GLOBALS['nu']; } );
 
-foreach ( array( 'data', 'score', 'bol', 'coolblue', 'prijzen', 'redactie', 'amazon', 'snelkeuze' ) as $f ) { // 1.3.19: snelkeuze (als aanwezig)
+foreach ( array( 'data', 'score', 'bol', 'coolblue', 'prijzen', 'redactie', 'amazon', 'snelkeuze', 'mesjesknop' ) as $f ) { // 1.3.19: snelkeuze, 1.3.20: mesjesknop (als aanwezig)
 	if ( is_readable( "$T/inc/$f.php" ) ) {
 		require "$T/inc/$f.php";
 	}
 }
 
 add_filter( 'the_content', function ( $h ) { // alleen de shortcodes van het thema; andere blijven staan
-	return preg_replace_callback( '/\\[(rmk_scoretabel|rmk_scoreblok|rmk_snelkeuze)\b[^\\]]*\\]/', function ( $m ) { return do_shortcode( $m[0] ); }, $h );
+	return preg_replace_callback( '/\\[(rmk_scoretabel|rmk_scoreblok|rmk_snelkeuze|rmk_mesjesknop)\b[^\\]]*\\]/', function ( $m ) { return do_shortcode( $m[0] ); }, $h );
 }, 11 );
 
 // Bol- en Coolblue-stand zoals live (uit de beheerroutes).

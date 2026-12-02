@@ -48,6 +48,7 @@ update_option( 'rmk_clicks_dbv', '1' ); // tabel bestaat al
 $thema = dirname( __DIR__ ) . '/wp-content/themes/robotmaaierkompas-child/robotmaaierkompas';
 require $thema . '/inc/affiliate-redirect.php';
 require $thema . '/inc/klikmeting.php';
+require $thema . '/inc/mesjesknop.php'; // 1.3.20: productregister voor de klikmeting
 
 $fail = 0;
 function check( $naam, $ok, $info = '' ) {
@@ -79,6 +80,21 @@ check( 'model in hoofdletters bewaard', 'M005' === $db->rijen[2]['model'] );
 $alles = json_encode( $db->rijen );
 check( 'geen IP-adres en geen user-agent opgeslagen', false === strpos( $alles, '203.0.113.7' ) && false === stripos( $alles, 'iphone' ) );
 
+// 1.3.20: losse producten (mesjes) uit het register
+$n = count( $db->rijen );
+check( 'mesje Bol 9300000129723346 geteld', stuur( array( 'w' => 'bol', 'm' => '9300000129723346', 'p' => '/beste-robotmaaier/' ) )['ok'] === true );
+check( 'mesje Amazon B0DTY9CBKN geteld', stuur( array( 'w' => 'amazon', 'm' => 'B0DTY9CBKN', 'p' => '/' ) )['ok'] === true );
+check( 'mesje Amazon in kleine letters (b0dty9cbkn) als B0DTY9CBKN', stuur( array( 'w' => 'amazon', 'm' => 'b0dty9cbkn', 'p' => '/' ) )['ok'] === true && 'B0DTY9CBKN' === end( $db->rijen )['model'] );
+check( 'mesje-rij: winkel, product-ID als sleutel, pagina', 'bol' === $db->rijen[ $n ]['winkel'] && '9300000129723346' === $db->rijen[ $n ]['model'] && '/beste-robotmaaier/' === $db->rijen[ $n ]['pagina'] );
+check( 'geweigerd: Bol-ID bij winkel amazon', stuur( array( 'w' => 'amazon', 'm' => '9300000129723346', 'p' => '/' ) )['ok'] === false );
+check( 'geweigerd: ASIN bij winkel bol', stuur( array( 'w' => 'bol', 'm' => 'B0DTY9CBKN', 'p' => '/' ) )['ok'] === false );
+check( 'geweigerd: ASIN bij winkel coolblue', stuur( array( 'w' => 'coolblue', 'm' => 'B0DTY9CBKN', 'p' => '/' ) )['ok'] === false );
+check( 'geweigerd: onbekend Bol-product', stuur( array( 'w' => 'bol', 'm' => '9300000000000001', 'p' => '/' ) )['ok'] === false );
+check( 'geweigerd: onbekende ASIN', stuur( array( 'w' => 'amazon', 'm' => 'B000000000', 'p' => '/' ) )['ok'] === false );
+check( 'geweigerd: ASIN van een model-knop (niet in het mesjesregister)', stuur( array( 'w' => 'amazon', 'm' => 'B0GD21LQFJ', 'p' => '/' ) )['ok'] === false );
+check( 'mesjes: 3 rijen erbij, niets anders', count( $db->rijen ) === $n + 3 );
+$db->rijen = array_slice( $db->rijen, 0, 3 );
+
 // ongeldig: niets opgeslagen
 $n = count( $db->rijen );
 $fout = array(
@@ -106,6 +122,7 @@ check( 'LiteSpeed: niet cachen gevraagd', ! empty( $GLOBALS['wp_acties']['litesp
 $db->rijen = array_merge( $db->rijen, array_fill( 0, RMK_KLIK_MAX_PER_DAG, array( 'tijd' => gmdate( 'Y-m-d H:i:s' ), 'winkel' => 'bol', 'model' => 'M008', 'pagina' => '/x/' ) ) );
 $n = count( $db->rijen );
 check( 'dagmaximum: daarna niet meer geteld', stuur( array( 'w' => 'bol', 'm' => 'M008', 'p' => '/beste-robotmaaier/' ) )['ok'] === false && count( $db->rijen ) === $n );
+check( 'dagmaximum geldt ook voor mesjes', stuur( array( 'w' => 'bol', 'm' => '9300000129723346', 'p' => '/' ) )['ok'] === false && count( $db->rijen ) === $n );
 $db->rijen = array_slice( $db->rijen, 0, 3 );
 
 // overzicht: oud (40 dagen) telt niet mee
