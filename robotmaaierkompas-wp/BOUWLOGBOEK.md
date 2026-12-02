@@ -5012,3 +5012,12 @@ Opdracht Mandy (opties 3 en 4 uit ronde 122). **Live niets gewijzigd.** Versienu
 
 ### Nog te doen
 - [ ] Mandy: 1.3.19 uploaden (wp-config ongewijzigd), LiteSpeed en CDN legen, seintje geven. Daarna Claude: `scripts/ronde123.py --proef-concept` (tijdelijk concept, meten op 664 px, verwijderen), proefdraai, `--schrijf`, live controleren, LiteSpeed legen.
+
+## Ronde 123 vervolg (2 december 2026): 1.3.19 live; blok "Snel naar ons koopadvies" geplaatst op /robotmaaier-test-consumentenbond/ (#13)
+
+Mandy: 1.3.19 geüpload. Actief thema **1.3.19**; de ingeklapte inhoudsopgave en de snelkeuze-CSS staan live.
+- **Proef:** `scripts/ronde123.py --proef-concept`: tijdelijk concept #609 (nooit gepubliceerd), weergave opgehaald (`scripts/ronde123/proef.json`: 1 snelkeuze, 2 rijen, 1 advertentieregel, 2 knoppen `rel="sponsored nofollow"`, geen `[rmk_` meer), #609 definitief verwijderd; geen concept over.
+- **Geplaatst:** proefdraai zonder meldingen, daarna `--schrijf` via `ronde88_lib.pas_toe`. Kopie vooraf (niet in git): `backups/ronde88-r123-pagina13-voor-20261202-174851.json`. Status publish gebleven; blok en anker elk 1×; **na weghalen van precies het blok is de inhoud gelijk aan de kopie**; titel en meta ongewijzigd. LiteSpeed geleegd via de dataroute (71 modellen, ongewijzigd). Klikmeting nog op 1 (de testklik van ronde 121): niets aangeklikt.
+- **Live gemeten** (Chromium, iPhone 13, 664 px per scherm, cookiekeuze vooraf gezet, winkels afgevangen, niets geklikt): inhoudsopgave dicht; korte antwoord 1.019 px, blok 1.339, advertentieregel 2.027 (1×), rijen M015 2.111 en M002 2.331; **eerste winkelknop "Bekijk bij bol.com" 2.230–2.274 px: begint op 3,36 schermen, helemaal in beeld op 3,42** (was vóór 1.3.19 en het blok ongeveer 5,9). 1440 px: inhoudsopgave open, eerste knop op 2,08 schermen. Geen horizontale scroll, 0 JavaScript-fouten.
+- **Correctie op de metingen van ronde 122 en 123:** die zetten de weergave van een (tijdelijk) concept in de live omhulling. Daarin ontbrak de kopafbeelding van de pagina (`rmk-pagehead__media`, 197 px hoog op een telefoon, al eerder aanwezig) en de live advertentietekst (met de Amazon-zin, 3 regels). Daardoor waren 5,5 schermen (ronde 122) en 2,96/3,02 (ronde 123) ongeveer 230 px te gunstig. Het streefdoel "binnen 3 schermen" wordt live **niet** gehaald.
+- [ ] Mandy: beslissen of het moet: de kopafbeelding op telefoons op deze pagina weglaten of kleiner (scheelt ongeveer 200 px), of de tabel compacter; CDN legen.
