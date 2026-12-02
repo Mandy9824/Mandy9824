@@ -5042,3 +5042,11 @@ Opdracht Mandy. Gerichte wijziging via `scripts/ronde125.py` (`ronde88_lib.pas_t
 - **Live gemeten** (iPhone 13, 664 px per scherm, vanaf de bovenkant inclusief kopafbeelding, winkels afgevangen): alinea "Kort" na de kopafbeelding, advertentieregel 905 px, rij M015 989, **eerste winkelknop "Bekijk bij bol.com" 1.108–1.152 px: begint op 1,67 schermen, helemaal in beeld op 1,73** (was 2,00/2,07). Inhoudsopgave dicht; korte antwoord 1.565. 1440 px: 1,30 schermen. Geen horizontale scroll, 0 JavaScript-fouten. LiteSpeed geleegd (71 modellen, ongewijzigd).
 - Ter info (niet aangepast): de pagina zelf zegt in de tabel "zagen we op hun website alleen tests van gewone grasmaaiers"; de nieuwe alinea zegt "testte … alleen gewone grasmaaiers, geen robotmaaiers" (iets stelliger).
 - [ ] Mandy: CDN legen; beslissen of `<strong>` sitebreed vet moet (thema-aanpassing).
+
+## Ronde 126 (2 december 2026): /robotmaaier-test-consumentenbond/ (#13), vette alinea "Kort: …" vervangen
+
+Opdracht Mandy. `scripts/ronde126.py` via `ronde88_lib.pas_toe`; kopie vooraf (niet in git): `backups/ronde88-r126-pagina13-voor-20261202-180636.json`. Status publish gebleven; niets geklikt (klikmeting nog op 1).
+- "Kort: de Consumentenbond testte bij onze controle op 5 oktober 2026 alleen gewone grasmaaiers, geen robotmaaiers. Test-Aankoop en Stiftung Warentest wel. Hieronder …" → "Kort: op de Consumentenbond-pagina's over robotgrasmaaiers zagen wij bij onze controle op 2 december 2026 geen openbare lijst met geteste robotmaaiers; de testresultaten staan bij hen achter lidmaatschap. Test-Aankoop en Stiftung Warentest tonen wel openbare informatie over robotmaaiers. Hieronder twee modellen met een hoge score in ons eigen model; daaronder de uitleg." (tekst van Mandy, letterlijk; de controle van 2 december is door Mandy gedaan, niet door Claude). Vette opmaak ongewijzigd.
+- Controle: opgeslagen inhoud nieuwe zin 1×, oude 0×, nog in de vette alinea; verder gelijk aan de kopie; titel en meta gelijk. Live (cache omzeild): nieuwe zin 1×, oude 0×. LiteSpeed geleegd (71 modellen, ongewijzigd).
+- Ter info (niet aangepast): eerlijkheidsblok en tabel noemen nog de controle van 5 oktober 2026 ("zagen we op hun website alleen tests van gewone grasmaaiers").
+- [ ] Mandy: CDN legen.
