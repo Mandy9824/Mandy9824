@@ -4929,3 +4929,12 @@ Opdracht Mandy. Uitgevoerd met `scripts/ronde120.py` (via `scripts/ronde88_lib.p
 
 ### Nog te doen
 - [ ] Mandy: pagina nalezen en publiceren; daarna Claude: `scripts/ronde119_links.py` (proef), `--schrijf`, controleren, cache legen.
+
+## Ronde 120 vervolg (2 december 2026): links naar /robotmaaier-in-de-regen/ gezet
+
+Mandy: /robotmaaier-in-de-regen/ (#590) is gepubliceerd (status publish, HTTP 200). `scripts/ronde119_links.py`, opdracht Mandy.
+- **Proefdraai** (zonder `--schrijf`): precies de 11 verwachte pagina's, geen meldingen.
+- **`--schrijf`:** kopie vooraf van alle 11 (`backups/ronde119-links-voor-20261202-120455.json`, niet in git); alle 11 opgeslagen, status publish gebleven, inhoud zoals bedoeld; LiteSpeed geleegd via de dataroute (71 modellen, ongewijzigd).
+- **Controle opgeslagen inhoud (alle 11):** kleine tuin #16, grote tuin #15, GPS #559, Husqvarna #20, Gardena #21, Stihl #22, Worx #24, Mova/Dreame #351, Eufy #366, Navimow #264, diefstal-verzekering #489: de regel "Wil je weten wat je maaier in de regen doet? Zie Robotmaaier in de regen." precies 1×, link naar `/robotmaaier-in-de-regen/` precies 1×, als laatste regel van "Meer lezen"; de inhoud zonder deze regel is exact gelijk aan de kopie (verder niets gewijzigd).
+- **Controle live** (cache omzeild): /robotmaaier-in-de-regen/, /robotmaaier-kleine-tuin/ en /robotmaaier-diefstal-verzekering/ HTTP 200; de regel staat live op de twee linkpagina's (1×).
+- [ ] Mandy: CDN legen (hPanel > Prestaties > CDN); editortabs van #15, #16, #20, #21, #22, #24, #264, #351, #366, #489, #559 sluiten of herladen vóór opnieuw opslaan.
