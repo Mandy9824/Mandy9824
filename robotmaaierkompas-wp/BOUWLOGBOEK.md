@@ -4985,3 +4985,4 @@ Mandy: 1.3.18 geüpload. Actief thema **1.3.18** (`klik.js?ver=1.3.17`: het scri
 - Alle 35 gepubliceerde pagina's HTTP 200, geen PHP-meldingen, geen Google-tag, klik.js aanwezig. LiteSpeed geleegd via de dataroute (71 modellen, ongewijzigd).
 - Extra > Partnerklikken zelf kon Claude niet openen (wp-admin werkt niet met een applicatiewachtwoord); de weergave gebruikt dezelfde gegevens als `/rmk/v1/klikken` (getest in `tests/klikmeting-test.php`). Mandy: even kijken of daar de rij /beste-robotmaaier/ met bol.com 1 staat.
 - [ ] Mandy: CDN legen; Extra > Partnerklikken bekijken; beslissen over GA4 via de banner (`RMK_GA4_ID`).
+- Mandy (2 december): Extra > Partnerklikken toont "Totaal: 1 · bol.com: 1 · Coolblue: 0 · Amazon: 0" en de rij /beste-robotmaaier/ 1 · 0 · 0 · 1 (vanaf 2-11-2026 13:33). Gelijk aan `/rmk/v1/klikken`; dit is de testklik van Claude.
