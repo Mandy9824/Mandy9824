@@ -13,6 +13,7 @@ require_once get_stylesheet_directory() . '/robotmaaierkompas/inc/coolblue.php';
 require_once get_stylesheet_directory() . '/robotmaaierkompas/inc/amazon.php';
 require_once get_stylesheet_directory() . '/robotmaaierkompas/inc/prijzen.php';
 require_once get_stylesheet_directory() . '/robotmaaierkompas/inc/affiliate-redirect.php';
+require_once get_stylesheet_directory() . '/robotmaaierkompas/inc/klikmeting.php'; // 1.3.17
 require_once get_stylesheet_directory() . '/robotmaaierkompas/inc/techniek.php';
 require_once get_stylesheet_directory() . '/robotmaaierkompas/inc/bouw.php';
 require_once get_stylesheet_directory() . '/robotmaaierkompas/inc/auteur.php';
