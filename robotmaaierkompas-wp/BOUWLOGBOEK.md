@@ -4975,3 +4975,13 @@ Mandy: 1.3.17 geüpload. Gecontroleerd: actief thema **1.3.17**; alle 35 gepubli
 
 ### Nog te doen
 - [ ] Mandy: 1.3.18 uploaden (zoals 1.3.17; wp-config ongewijzigd), LiteSpeed en CDN legen. Daarna Claude: dezelfde live klik op /beste-robotmaaier/ en de rij in `rmk_clicks` controleren via `/rmk/v1/klikken`; de testklik hier vermelden.
+
+## Ronde 121, slot (2 december 2026): 1.3.18 live, klikmeting werkt
+
+Mandy: 1.3.18 geüpload. Actief thema **1.3.18** (`klik.js?ver=1.3.17`: het script zelf is niet veranderd). Tabel `rmk_clicks` vooraf leeg.
+- **Live test op /beste-robotmaaier/** (zoals in het vervolg hierboven; navigatie naar partner.bol.com afgevangen, dus geen testklik bij Bol): klik op "Bekijk bij bol.com" (M002) → beacon `{"w":"bol","m":"M002","p":"/beste-robotmaaier/"}` → **rij in `rmk_clicks`: `2026-12-02 12:31:16` (UTC), bol, M002, /beste-robotmaaier/**. Overzicht 30 dagen: totaal 1, bol 1. Link en navigatie ongewijzigd, `rel="sponsored nofollow"`, 0 Google-verzoeken, alleen cookie `rmk_consent`.
+- **Let op: deze ene rij is een testklik van Claude**, geen bezoeker (2-12-2026 13:31 Nederlandse tijd). Niet verwijderd (geen schrijfroute om te verwijderen).
+- Zonder inloggen: GET /rmk/v1/klikken, GET /rmk/v1/klik, GET /rmk/v1/status, POST /rmk/v1/modellen → 401. POST /rmk/v1/klik met Googlebot-user-agent of met onbekend model (M999) → `{"ok":false}`, geen rij (tabel bleef op 1).
+- Alle 35 gepubliceerde pagina's HTTP 200, geen PHP-meldingen, geen Google-tag, klik.js aanwezig. LiteSpeed geleegd via de dataroute (71 modellen, ongewijzigd).
+- Extra > Partnerklikken zelf kon Claude niet openen (wp-admin werkt niet met een applicatiewachtwoord); de weergave gebruikt dezelfde gegevens als `/rmk/v1/klikken` (getest in `tests/klikmeting-test.php`). Mandy: even kijken of daar de rij /beste-robotmaaier/ met bol.com 1 staat.
+- [ ] Mandy: CDN legen; Extra > Partnerklikken bekijken; beslissen over GA4 via de banner (`RMK_GA4_ID`).
