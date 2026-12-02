@@ -4911,3 +4911,21 @@ Aangeleverd: `pagina-robotmaaier-regen_1.md` (SHA-256 `c9dcd0a0…6ec9`) en `rob
   3. "Wat we nog niet weten", WR365E "(IPX5 tegenover mogelijk IPX6)": "mogelijk IPX6" staat alleen in een oude Bronnen-regel (rij 700: "gescrapete tabel kopie onduidelijk (mogelijk IPX6)"), niet in de regenronde vanaf rij 1269; daar staat alleen dat de WR303E-handleiding IPX5 zegt en dat de WR365E geen eigen bron heeft (rij 1700, 1933). De IPX5 is van een ander model.
   4. Husqvarna-dakregel: de zin "moet … met goede luchtstroming" staat bij 105 en 305 niet (daar alleen de dak-zin); bij 305E en 310E staan beide. Klein.
   5. "Welke regenvoorkeur", rij 1, "Mova … (instelbaar)": bij de ViAX 250 en 300 werkt de regenbescherming op de weersvoorspelling, niet op een sensor (staan ook in rij 2).
+
+## Ronde 120 (2 december 2026): robotmaaier-in-de-regen (#590, concept) zes gerichte vervangingen
+
+Opdracht Mandy. Uitgevoerd met `scripts/ronde120.py` (via `scripts/ronde88_lib.py`): proefdraai zonder meldingen (1 december), daarna `--schrijf` (2 december); elke zoektekst precies 1×; status draft gebleven. **Niets gepubliceerd** (publiek HTTP 404). Kopie vooraf (niet in git): `backups/ronde88-r120-pagina590-voor-20261202-115539.json`. **Let op: #590 wijkt nu af van `scripts/ronde119/regen.json` en van md versie 2; niet opnieuw bouwen zonder deze zes wijzigingen in de md.**
+1. Regentabel, rij Navimow i105E: "Niet vermeld | Niet gevonden | Niet gevonden | Niet gevonden" → "Niet vermeld | Niet vermeld | Niet genoemd | Niet vermeld".
+2. Regentabel, rij Eufy C15 en C15 Solo: "Ja | Niet gevonden | Niet gevonden | Niet gevonden" → "Ja | Niet vermeld | Niet genoemd | Niet vermeld".
+3. FAQ "Wat doet een robotmaaier als het gaat regenen?": "Bij de rest staat het niet in de handleiding." → "Bij de rest noemt de handleiding het niet, of hebben we geen handleiding gevonden (Cramer, Zoef Teun en de Worx WR365E, WR312E en WR342E)."
+4. Wat we nog niet weten, WR365E: "… spreken de bronnen elkaar tegen (IPX5 tegenover mogelijk IPX6) …" → "Voor de Worx WR365E hebben we geen eigen bron met een IP-klasse (de handleiding van de WR303E noemt IPX5), dus daar noemen we geen klasse."; IP-tabel WR365E: "Niet vastgesteld: de bronnen spreken elkaar tegen" → "Niet vastgesteld: geen eigen bron voor dit model".
+5. Laadstation, rij Husqvarna: "… en goede luchtstroming; bij de Automower 105, 305, 305E en 310E staat het als …" → "… zon en regen staan; bij de Automower 105 en 305 staat het als "in een gebied met een dak"".
+6. Welke regenvoorkeur, eerste rij: "Mova en Ecovacs (instelbaar). De Dreame" → "Mova LiDAX Ultra en ViAX 500 en Ecovacs (instelbaar). De Dreame".
+
+### Controles
+- Opgeslagen inhoud: elke nieuwe tekst precies 1×, elke oude 0×; na terugdraaien van precies deze zes is de inhoud gelijk aan de kopie (verder niets gewijzigd); titel en metabeschrijving ongewijzigd.
+- LiteSpeed geleegd via de dataroute (71 modellen, ongewijzigd).
+- Ter info: de vervangingen 1-5 lossen de meldingen 1-5 van de tweede bouw op; in het Excel-bestand staan bij i105E en Eufy C15 nog de statussen "niet gevonden" (daar niet aangepast).
+
+### Nog te doen
+- [ ] Mandy: pagina nalezen en publiceren; daarna Claude: `scripts/ronde119_links.py` (proef), `--schrijf`, controleren, cache legen.
