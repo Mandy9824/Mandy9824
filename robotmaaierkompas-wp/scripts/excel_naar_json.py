@@ -32,6 +32,9 @@ Regels (BLAUWDRUK hoofdstuk 8, 23 t/m 34 en de bouwopdracht):
   ("amazon": {asin, knop}); knop is true alleen bij "Knop: ja" in de kolom "Knop (ja/nee) en reden". Geen ASIN = geen
   sleutel "amazon". Geen titels, verkopers, prijzen, beoordelingen of afbeeldingen van Amazon.
   Uitgesloten (AMAZON_UITGESLOTEN): M050, M068 en (ronde 132) M004, M005, M007, M048, M059 krijgen knop false, ook met "Knop: ja" (standaardaanbieding bij een partner).
+  Uitgesloten (ronde 133, BOL_UITGESLOTEN en COOLBLUE_UITGESLOTEN): M015 krijgt geen blok "bol" (wel de EAN) en geen
+  blok "coolblue", ook als de bladen Bol en Coolblue een koppeling hebben (uitlopend; besluit Mandy 3-12-2026).
+  M015 krijgt ook beschikbaarheid "uitlopend" (BESCHIKBAARHEID_BESLUIT), ook als v6 nog "nieuw" zegt.
 - Fabrikantpagina (ronde 30): uit de kolom "Fabrikantpagina (URL)" in Modellen; is die leeg, dan zoals voorheen
   uit een prijsregel van de fabrikant of de bronregel "Beschikbaarheid fabrikant".
 - Prijzen (besluit 6 oktober 2026): per model alleen de laagste geldige prijs ("prijs": bedrag in hele euro's,
@@ -241,11 +244,22 @@ def bron_velden(veld):
     return uit
 
 
+# Modellen zonder Bol- en Coolblue-knop, ook met een koppeling in de bladen Bol en Coolblue (ronde 133).
+UITLOPEND_M015 = "uitlopend: Bol alleen via een retourenverkoper, Coolblue nooit meer leverbaar (besluit Mandy 3-12-2026)"
+BOL_UITGESLOTEN = {"M015": UITLOPEND_M015}
+COOLBLUE_UITGESLOTEN = {"M015": UITLOPEND_M015}
+BESCHIKBAARHEID_BESLUIT = {"M015": "uitlopend"}
+
+
 def bol_velden(r, rapport, mid):
     """EAN en het blok "bol" uit een rij van het blad Bol; geen prijzen, verkoper of beoordelingen."""
     leeg_ = {"ean": None, "bol": None}
     if not r:
         return leeg_
+    if mid in BOL_UITGESLOTEN:
+        rapport.setdefault("bol_uitgesloten", []).append(f"{mid}: {BOL_UITGESLOTEN[mid]}")
+        ean = re.sub(r"\D", "", str(kolom(r, "EAN") or ""))
+        return {"ean": ean or None, "bol": None}
     ean = re.sub(r"\D", "", str(kolom(r, "EAN") or ""))
     url = str(kolom(r, "Bol-product-URL") or "").strip()
     img = str(kolom(r, "Afbeeldings-URL (550") or "").strip()
@@ -268,6 +282,9 @@ def bol_velden(r, rapport, mid):
 def coolblue_velden(r, rapport, mid):
     """Het blok "coolblue" uit een rij van het blad Coolblue: merchant_product_id en productpagina; leeg = geen sleutel."""
     if not r:
+        return {}
+    if mid in COOLBLUE_UITGESLOTEN:
+        rapport.setdefault("coolblue_uitgesloten", []).append(f"{mid}: {COOLBLUE_UITGESLOTEN[mid]}")
         return {}
     pid = str(kolom(r, "merchant_product_id") or "").strip()
     pid = pid[:-2] if re.fullmatch(r"\d+\.0", pid) else pid  # Excel kan het als getal opslaan
@@ -620,7 +637,7 @@ def main():
             "specs": specs,
             "scores": scores,
             "reviews_gelezen": gelezen,
-            "beschikbaarheid": None if leeg(rij.get("beschikbaarheid")) else norm(rij.get("beschikbaarheid")),
+            "beschikbaarheid": BESCHIKBAARHEID_BESLUIT.get(mid) or (None if leeg(rij.get("beschikbaarheid")) else norm(rij.get("beschikbaarheid"))),
             **({"niveau": "basis"} if basis else {}),
             "verbinding": verbinding,
             "reviews": r_uit,

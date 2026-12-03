@@ -5147,3 +5147,44 @@ Opdracht Mandy. Geen scores, rangposities of app-ratings gewijzigd. Niets geklik
 - /robotmaaier-zonder-draad/: geen snelkeuze; eerste winkelknop Bol M015 op **21,92 (21,98)**, ongewijzigd.
 - /stihl-robotmaaier/: snelkeuze, eerste knop 1,73 (1,80), ongewijzigd. Geen horizontale scroll, 0 JavaScript-fouten.
 - [ ] Mandy: CDN legen; Excel v5 aanleveren voor iMOW 4/4 EVO; beslissen over snelkeuze op Mova/Dreame en zonder draad.
+
+## Ronde 133 (3 december 2026): maandcontrole december, deel 2 (scores, app-ratings, M015, kleine tuin, Stihl, snelkeuze)
+
+Bron voor alle getallen: `robotmaaierkompas_modeldata_v6.xlsx` (SHA-256 `ce4e3618…f2d7`, niet in de repository), omgezet met `python3 scripts/excel_naar_json.py v6.xlsx --uit <omzetting.json>`. Elk script: proefdraai zonder `--schrijf`, kopie vooraf in `backups/` (niet in git), elke zoektekst precies 1×, pagina sinds het lezen ongewijzigd, na opslaan nagelezen (status, titel, meta gelijk). Gedeelde hulp: `scripts/ronde133_lib.py` (score zoals `inc/score.php`; Python- en PHP-score gecontroleerd: 0 verschillen, live en v6). Niets geklikt.
+
+### 1. Scores en rangposities: `scripts/ronde133_scores.py --v6 <omzetting.json>` + `scripts/ronde133_scores_modelteksten.py`
+- Modelgegevens: alleen `specs.app_rating` en `scores.app` (44 velden; gecontroleerd dat alleen het app-onderdeel verschilt). Scores die veranderen: M001 75,9→74,1; M002 92,7→90,9; M006/M007 63,2→61,4; M008 78,6→82,3; M015 96,4→94,5; M016 92,7→90,9; M052/M053 62,3→60,5; M056/M057 84,1→85,9. M069 (430V) blijft 96,4, M070 (450V) 94,5.
+- Pagina's (getal alleen vervangen als het bij de oude waarde van dát model hoort; rij- of zinscontext): #10 (3), #11 (kaartvolgorde), #12 (tabelvolgorde), #15 (12, waaronder de zin "De hoogste functiescore heeft de Husqvarna Automower 430V NERA (96,4), gevolgd door de Husqvarna 450V NERA en de Navimow i210 LiDAR Pro (beide 94,5)", tabel- en kaartvolgorde), #16 (9, Q105 85,9 nu boven R6V 84,5), #264 (4), #351 (3, Dreame boven Mova 800/1200 in tabel en kaarten), #366 (6), #470 ("een van de hoogste functiescores (94,5)"), #489 (idem), #531 (8), #559 (1), #574 (8). Tabellen alleen opnieuw gesorteerd als ze vóór v6 aflopend op score stonden.
+- Laten staan: #461 "96,4 tegenover 78,6 voor de beste Gardena" (430V en Gardena sense: beide nog juist).
+- Aanvulling: in de analyse (productbox) stond de eigen score nog oud: M002 (92,7→90,9), M056 en M057 (84,1→85,9); ook in `scripts/modellen_analyse.json`.
+
+### 2. App-ratings in de tekst: `scripts/ronde133_apps.py`
+- v6 Bronnen "App-rating (ververst)" 03-12 (per app, laagste winkel met ≥ 50 beoordelingen): Navimow 4,46; MOVAhome 3,21 (Google Play; App Store 7 beoordelingen telt niet); Anker eufy 3,96; Dreamehome 4,70 (beide winkels); ECOVACS 4,31; Automower Connect 4,42; GARDENA smart system 4,49; GARDENA Bluetooth 4,37; MY iMOW 2,42 (Google Play; App Store NL 4,49); Worx Landroid 2,63; Roborock 4,65.
+- Pagina's: #10 Dreame 3,87→4,70; #16 Worx 2,64→2,63; #22 "2,5 in Google Play (4,49 in de App Store)" → 2,42 / 4,49 (MY iMOW, v6); #24 2,64→2,63 (de afgeronde "2,6 van de 5" blijft: klopt nog); #351 "MOVAhome 2,9, Dreamehome 3,9" → 3,21 / 4,70 (beide Google Play, v6); #366 "ongeveer 4,1" → 3,96; #461 Automower Connect 4,39→4,42; #508 rij "Hoe goed is de app?" nu oplopend met datum: Stihl iMOW 2,42, Worx 2,63, Mova 3,21, Eufy 3,96, Gardena Bluetooth 4,37, Husqvarna 4,42, Navimow 4,46, Gardena sense en free 4,49, Roborock 4,65, Dreame 4,70 (Roborock apart van Gardena: 4,65); bronnenkop "App-ratings (ververst op 3 december 2026)", 19 brondata → 3 december 2026, plus twee bronnen GARDENA Bluetooth-app (App Store id1532203338, Google Play).
+- Modelteksten (19 velden, ook `modellen_teksten.json`/`modellen_analyse.json`): M004/M005/M059/M060/M064 2,9→3,21 (M004/M005 "uit ruim 1.100" → "ruim 1.300 beoordelingen", v6: 1.362); M008 minpunt "App-rating 3,87 (…)" → "De app (4,70) dient ook voor andere Dreame-apparaten", analyse 3,87→4,70; M026/M027 2,5→2,42; M046/M047 2,64→2,63; M056 4,47→4,65; M058 analyse (4,33)→(4,31). M055/M071/M072 (4,49) ongewijzigd.
+
+### 3. M015 uitlopend: `scripts/ronde133_m015.py`
+- Modelgegevens M015: `bol` null (EAN blijft), `coolblue` weg, `beschikbaarheid` "uitlopend"; analyse begint met "Uitlopend: nog bij enkele winkels te koop, Coolblue levert hem niet meer. De opvolger, de H5 Pro, wordt begin 2027 verwacht." en "staat dit model bovenaan" → "hoort dit model bij de hoogste" (430V 96,4 is hoger).
+- `scripts/excel_naar_json.py`: `BOL_UITGESLOTEN`, `COOLBLUE_UITGESLOTEN` en `BESCHIKBAARHEID_BESLUIT` voor M015 (getest op v6: bol null, geen coolblue, uitlopend).
+- Snelkeuze #13, #20, #22: `model="M015,M002"` → `model="M002"` (M003 uitverkocht; M002 Bol, verkoper bol.com, 899). #13: "Hieronder twee modellen" → "Hieronder een model".
+- #10: zin bij M015 "de hoogste functiescore in onze selectie" → "een van de hoogste functiescores"; keuzetabel weer aflopend: 430V 96,4 > i210 LiDAR Pro 94,5 > i206 90,9 > Mova 1000 AWD 87,3 > Dreame 82,3 > Mova 1200 80,5 > Ecovacs 79,5 > Gardena 60,9.
+- **Niet gedaan (voorgelegd):** "Onze keuze" voor de tuin tot 1.000 m² met veel obstakels (#10) en de tekst op #264. Volgens v6 heeft geen LiDAR-model tot 1.000 m² een leverbare Bol- of Coolblue-knop: M004 Mova 800 (v6: Bol niet leverbaar, Coolblue uitverkocht; de Bol-ronde van de site vond op 3-12 wel een partneraanbod), M060 Mova 1000 AWD (geen winkel), M064 ViAX 500 (alleen Amazon). M005 (1.200 m²) en M008 (2.000 m²) staan al als keuze op #10. M015 blijft in tabellen en vergelijkingen.
+
+### 4. Kleine tuin (#16) zonder M026: `scripts/ronde133_kleine_tuin.py`
+- Weg: tabelrij Stihl iMOW 3, bronnenblok iMOW 3 (16 bronnen). Tekst: vijftien → veertien modellen, vier → drie met draad, "Stihl iMOW 3 of Worx" → "Stihl iMOW 3 EVO of Worx", installatiekit bij de iMOW 3 EVO (87 euro), FAQ draad, "Niet opgenomen" noemt de iMOW 3. Titel, H1 en metabeschrijving: 15 → 14 modellen. Kopie `backups/ronde133-kleinetuin-pagina16-voor-20261203-121640.json`.
+- Volgorde modeltabel klopt met v6: i205 90,9 = i206 90,9 > Q105 85,9 > R6V 84,5 > sense 600/400 78,6 > ViAX 500 75,9 > WR303E 72,3 > ViAX 250 68,6 > C15 60,5 > iMOW 3 EVO 55,0 > 305 52,7 > WR165E (niet beoordeeld).
+
+### 5. Stihl (#22): `scripts/ronde133_stihl.py`
+- v6: gegarandeerd 58 dB(A), gemeten 56, voor M026 (handleiding iMOW 3.0/4.0, 0458-074, par. 23.8), M028 iMOW 4 (zelfde handleiding) en M029 iMOW 4 EVO (handleiding 3.0 EVO/4.0 EVO, 0458-075, par. 23.8, zelfde bron als de iMOW 3 EVO). iMOW 3, iMOW 4 en iMOW 4 EVO → "58 gegarandeerd (56 gemeten)".
+- Niet toegepast: v6 `geluid_dba` 58 (was 56) voor M026–M029 in de modelgegevens; dat verandert het geluidsonderdeel van de score en viel buiten de opdracht.
+
+### 6. Snelkeuze bovenaan: `scripts/ronde133_snelkeuze.py` (proef in tijdelijke concepten #656/#657, verwijderd)
+- Opbouw zoals de Stihl-pagina, bovenaan de inhoud: "Het korte antwoord." + één antwoordzin, dan `[rmk_snelkeuze]`, dan de bestaande uitleg (zonder label).
+- #351: `model="M008,M004"` (Dreame A1 Pro: Coolblue op voorraad + Amazon; Mova LiDAX Ultra 800: Bol, partner VERKTER, volgens de Bol-ronde van de site op 3-12 08:15; v6 zegt "niet leverbaar"). Volgorde op score.
+- #11: `model="M002,M056"`: M069, M015, M070, M010, M059, M060 hebben geen Bol/Coolblue-knop, M016 alleen Amazon. M002 (Bol, bol.com) en M056 Roborock Q105 (Coolblue op voorraad, Bol partner).
+- Gerenderd gecontroleerd: elke snelkeuzerij heeft een knop; advertentieregel 1× boven het blok.
+
+### 7. Controle
+- Gemeten (iPhone 13, 390 × 664, niets geklikt, 0 winkelverzoeken, 0 JavaScript-fouten, geen horizontale scroll): /mova-dreame-robotmaaier/ eerste knop (Coolblue, M008) 1,56 / helemaal in beeld 1,63 schermen (was 15,04); /robotmaaier-zonder-draad/ eerste knop (Bol, M002) 2,10 / 2,16 (was 21,92); /beste-robotmaaier/ eerste knop (Bol, M002) 5,50 / 5,56 (geen snelkeuze, niet gevraagd).
+- "3,87" en "92,7": nergens meer op de 35 gepubliceerde pagina's of in de modelgegevens. "96,4": alleen nog bij de Husqvarna Automower 430V NERA (#10, #15, #20, #461, #470, #508, #531, #559, #574; modeltekst M069): klopt.
+- LiteSpeed geleegd via de dataroute. [ ] Mandy: CDN legen (hPanel > Prestaties > CDN); beslissen over de vervanger van M015 als "Onze keuze" op #10 en in de tekst van #264.
