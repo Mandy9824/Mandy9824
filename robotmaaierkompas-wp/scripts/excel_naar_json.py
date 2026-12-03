@@ -31,7 +31,7 @@ Regels (BLAUWDRUK hoofdstuk 8, 23 t/m 34 en de bouwopdracht):
 - Amazon (ronde 74, thema 1.3.13): uit het blad "Amazon" per model alleen de ASIN en of er een knop mag komen
   ("amazon": {asin, knop}); knop is true alleen bij "Knop: ja" in de kolom "Knop (ja/nee) en reden". Geen ASIN = geen
   sleutel "amazon". Geen titels, verkopers, prijzen, beoordelingen of afbeeldingen van Amazon.
-  Uitgesloten (AMAZON_UITGESLOTEN): M050 krijgt knop false, ook met "Knop: ja" (standaardaanbieding bij een partner).
+  Uitgesloten (AMAZON_UITGESLOTEN): M050, M068 en (ronde 132) M004, M005, M007, M048, M059 krijgen knop false, ook met "Knop: ja" (standaardaanbieding bij een partner).
 - Fabrikantpagina (ronde 30): uit de kolom "Fabrikantpagina (URL)" in Modellen; is die leeg, dan zoals voorheen
   uit een prijsregel van de fabrikant of de bronregel "Beschikbaarheid fabrikant".
 - Prijzen (besluit 6 oktober 2026): per model alleen de laagste geldige prijs ("prijs": bedrag in hele euro's,
@@ -283,7 +283,9 @@ def coolblue_velden(r, rapport, mid):
 # inc/amazon.php). M050 (Worx WR165E): bij de hercontrole van 31-10-2026 verkocht een partner (Nesk®) de
 # standaardaanbieding in plaats van Amazon zelf.
 AMAZON_UITGESLOTEN = {"M050": "standaardaanbieding bij een partner (Nesk®) in plaats van Amazon zelf (hercontrole 31-10-2026)",
-                      "M068": "standaardaanbieding bij een partner (avantrado.shop) in plaats van Amazon zelf (besluit Mandy 2-12-2026)"}
+                      "M068": "standaardaanbieding bij een partner (avantrado.shop) in plaats van Amazon zelf (besluit Mandy 2-12-2026)",
+                      **{m: "Amazon-knop weg (maandcontrole december, besluit Mandy 3-12-2026)"
+                         for m in ("M004", "M005", "M007", "M048", "M059")}}
 
 
 def amazon_velden(r, rapport, mid):

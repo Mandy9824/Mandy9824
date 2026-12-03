@@ -5124,3 +5124,26 @@ Opdracht Mandy; `mesjes-koopblok_2.md` (kopie `scripts/ronde129/mesjes-koopblok_
 - Controle: tabel nieuw 1×, oud 0×; kop, uitleg, slotalinea elk 1×; na terugdraaien van precies de tabel gelijk aan de kopie; titel en meta gelijk; status publish. Live: 9 knoppen in dezelfde volgorde en met dezelfde productnummers; advertentieregel 1× direct boven de tabel; Bol-subid robotmaaier-mesjes.
 - **Live gemeten** (390 × 664 px, vanaf de bovenkant, geen kopafbeelding): eerste knop "Bekijk bij bol.com" begint op **2,49 schermen (helemaal 2,55)**. **Alle 9 knoppen ("Bekijk bij bol.com" en "Bekijk bij Amazon") helemaal zichtbaar zonder opzij te schuiven**: x 148–315 in een tabelvak tot 371 px. De kolommen Aantal en "Set en geschikt voor" vallen rechts buiten beeld (tabel 762 px in 349 px; opzij schuiven nodig om die te lezen). 1440 px: 1,19 schermen, alles zichtbaar. Geen horizontale scroll van de pagina, 0 JavaScript-fouten. LiteSpeed geleegd (71 modellen).
 - [ ] Mandy: CDN legen.
+
+## Ronde 132 (3 december 2026): maandcontrole december, deel 1 (zonder thema-zip)
+
+Opdracht Mandy. Geen scores, rangposities of app-ratings gewijzigd. Niets geklikt. **Excel v5 niet aangeleverd** (niet in de omgeving; op Google Drive alleen `robotmaaierkompas_modeldata_v1` van 5 oktober).
+
+### 1. Amazon-knop weg bij M004, M005, M007, M059, M048, M050 (`scripts/ronde132_amazon.py`)
+- De knop komt uit `amazon.knop` in de modelgegevens (kaarten én snelkeuze), dus één wijziging voor alle pagina's. Alleen `knop` true → false bij M004, M005, M007, M048, M059; M050 stond al op false (ronde 74). ASIN's, Bol, Coolblue en al het andere ongewijzigd (gecontroleerd). Kopie `backups/modellen-voor-ronde132-20261203-114742.json` (niet in git); live gelijk aan bedoeld; LiteSpeed geleegd.
+- `scripts/excel_naar_json.py`: de vijf toegevoegd aan `AMAZON_UITGESLOTEN`, zodat een volgende import de knop niet terugzet. In het thema (`rmk_amazon_uitgesloten()`) staat alleen M050 (nieuwe zip nodig, niet gedaan).
+- Live weg (cache omzeild): beste-robotmaaier M005; zonder-draad M059, M005, M004; grote tuin M059; Mova/Dreame M059, M004, M005; Eufy M007; RTK M059; diefstal M059; GPS M059; stilste M059, M004; regen M059. M048 had nergens een kaart. Bol- en Coolblue-regels per pagina gelijk aan vooraf; advertentieregel 1× per pagina. Kaart M059 heeft nu overal alleen "Bekijk de actuele prijs" (fabrikant).
+- Snelkeuze: alleen op #13, #20, #22, alle drie `M015,M002`; geen van de zes modellen erin, dus niets opnieuw samengesteld.
+
+### 2 en 3. /stihl-robotmaaier/ (#22): `scripts/ronde132_stihl.py`, kopie `backups/ronde88-r132-stihl-pagina22-voor-20261203-114902.json`
+- Tabel iMOW 3 EVO: "56 gemeten (58 gegarandeerd)" → "58 gegarandeerd (56 gemeten)". **iMOW 4 en 4 EVO niet gewijzigd** ("56 gemeten"): Excel v5 ontbreekt. iMOW 3 (rij erboven) staat nog als "56 gemeten (58 gegarandeerd)" (niet gevraagd).
+- Na "Waarom deze" van de iMOW 3 (M026): "Beschikbaarheid: Stihl toont de iMOW 3 niet meer in zijn assortiment. Of je hem nog kunt kopen, verschilt per dealer." Productbox blijft. (stihl.nl hier niet bereikbaar; constatering van Mandy.)
+- Na terugdraaien gelijk aan de kopie; titel, meta, status gelijk; live elk 1×.
+
+### 4. Inventaris (alleen gelezen): zie bericht aan Mandy van 3 december.
+
+### Meting (Chromium, iPhone 13, 390 × 664 px, vanaf de bovenkant, winkels afgevangen)
+- /mova-dreame-robotmaaier/: geen snelkeuze; eerste winkelknop was Amazon M059 op 10,38 schermen, nu Bol M004 op **15,04 (helemaal 15,10)**.
+- /robotmaaier-zonder-draad/: geen snelkeuze; eerste winkelknop Bol M015 op **21,92 (21,98)**, ongewijzigd.
+- /stihl-robotmaaier/: snelkeuze, eerste knop 1,73 (1,80), ongewijzigd. Geen horizontale scroll, 0 JavaScript-fouten.
+- [ ] Mandy: CDN legen; Excel v5 aanleveren voor iMOW 4/4 EVO; beslissen over snelkeuze op Mova/Dreame en zonder draad.
